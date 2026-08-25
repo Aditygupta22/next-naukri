@@ -1,0 +1,91 @@
+@use '../../styles/variables' as *;
+
+.wrap {
+  background:
+    linear-gradient(135deg, rgba($color-primary, 0.1), rgba($color-accent, 0.08)),
+    $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $space-8 $space-6;
+  margin-bottom: $space-6;
+  box-shadow: $shadow-sm;
+}
+
+.heading {
+  margin-bottom: $space-5;
+
+  h1 {
+    font-family: $font-display;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: $color-secondary;
+    margin-bottom: $space-2;
+  }
+
+  p {
+    color: $color-text-muted;
+    max-width: 52ch;
+  }
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: $space-3;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $space-3;
+  box-shadow: $shadow-sm;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-text-subtle;
+  }
+
+  input {
+    border: none;
+    outline: none;
+    padding: 0.4rem 0;
+    color: $color-text;
+    background: transparent;
+
+    &::placeholder {
+      color: $color-text-subtle;
+    }
+  }
+}
+
+.searchBtn {
+  align-self: end;
+  background: $color-primary;
+  color: #fff;
+  border: none;
+  border-radius: $radius-md;
+  padding: 0.9rem 1.45rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba($color-primary, 0.25);
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
+
+@media (max-width: $bp-md) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .searchBtn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,37 @@
+@use '../../styles/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: $radius-pill;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.success {
+  background: rgba(5, 150, 105, 0.12);
+  color: $color-success;
+}
+
+.info {
+  background: $color-primary-soft;
+  color: $color-primary-dark;
+}
+
+.warning {
+  background: rgba(217, 119, 6, 0.12);
+  color: $color-warning;
+}
+
+.danger {
+  background: rgba(220, 38, 38, 0.1);
+  color: $color-danger;
+}
+
+.neutral {
+  background: $color-secondary-soft;
+  color: $color-text-muted;
+}

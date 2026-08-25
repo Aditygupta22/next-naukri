@@ -1,0 +1,43 @@
+.page {
+  padding: 2.5rem 0 3.5rem;
+}
+
+.header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    color: var(--nn-muted);
+  }
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.empty {
+  padding: 2rem;
+  border: 1px dashed var(--nn-border);
+  border-radius: 16px;
+  color: var(--nn-muted);
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

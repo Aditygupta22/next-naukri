@@ -1,0 +1,60 @@
+.card {
+  display: block;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--nn-border);
+  border-radius: 16px;
+  background: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--nn-shadow);
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.company {
+  color: var(--nn-muted);
+  font-size: 0.92rem;
+  margin-bottom: 0.65rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--nn-muted);
+  font-size: 0.85rem;
+}
+
+.chip {
+  background: var(--nn-accent-soft);
+  color: var(--nn-accent);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.badge {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--nn-ink);
+  background: #eef2f0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  height: fit-content;
+}

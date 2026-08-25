@@ -1,0 +1,153 @@
+@use '../../styles/variables' as *;
+
+.banner {
+  position: relative;
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.72), rgba(37, 99, 235, 0.65)),
+    url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80')
+      center/cover;
+  padding: $space-12 $space-4;
+}
+
+.banner h1 {
+  font-family: $font-display;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: $space-3;
+}
+
+.banner p {
+  max-width: 62ch;
+  margin: 0 auto;
+  color: #e2e8f0;
+  font-size: 1.05rem;
+}
+
+.section {
+  padding: $space-16 0;
+}
+
+.mission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-8;
+  align-items: center;
+}
+
+.missionVisual {
+  min-height: 320px;
+  border-radius: $radius-xl;
+  background:
+    linear-gradient(145deg, rgba($color-primary, 0.85), rgba($color-secondary, 0.8)),
+    url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80')
+      center/cover;
+  box-shadow: $shadow-md;
+}
+
+.missionCopy h2 {
+  font-family: $font-display;
+  font-size: 2rem;
+  margin-bottom: $space-4;
+  color: $color-secondary;
+}
+
+.missionCopy p {
+  color: $color-text-muted;
+  font-size: 1.05rem;
+}
+
+.features,
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-4;
+}
+
+.values {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $space-6;
+  box-shadow: $shadow-sm;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-md;
+    background: $color-primary-soft;
+    color: $color-primary;
+    display: grid;
+    place-items: center;
+    margin-bottom: $space-4;
+  }
+
+  h3 {
+    font-family: $font-display;
+    margin-bottom: $space-2;
+  }
+
+  p {
+    color: $color-text-muted;
+    font-size: 0.95rem;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-4;
+}
+
+.stat {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $space-6;
+  text-align: center;
+  box-shadow: $shadow-sm;
+
+  strong {
+    display: block;
+    font-family: $font-display;
+    font-size: 2rem;
+    color: $color-primary;
+    margin-bottom: $space-2;
+  }
+
+  span {
+    color: $color-text-muted;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: $bp-lg) {
+  .mission,
+  .features,
+  .values,
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: $bp-md) {
+  .mission,
+  .features,
+  .values,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

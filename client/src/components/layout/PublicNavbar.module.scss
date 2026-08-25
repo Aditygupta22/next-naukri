@@ -1,0 +1,145 @@
+@use '../../styles/variables' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba($color-surface, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  width: min(#{$content-max}, calc(100% - 2rem));
+  margin: 0 auto;
+  min-height: $navbar-height;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: $space-4;
+}
+
+.brand {
+  font-family: $font-display;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: $color-secondary;
+
+  span {
+    color: $color-primary;
+  }
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: $space-5;
+
+  a {
+    color: $color-text-muted;
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.35rem 0;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &.active {
+      color: $color-primary;
+    }
+
+    &.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: $radius-pill;
+      background: $color-primary;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.login,
+.signup {
+  border-radius: $radius-md;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.login {
+  color: $color-text;
+  border: 1px solid $color-border;
+  background: transparent;
+}
+
+.signup {
+  background: $color-primary;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba($color-primary, 0.22);
+}
+
+.menuBtn {
+  display: none;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  border-radius: $radius-md;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mobileDrawer {
+  display: none;
+}
+
+@media (max-width: $bp-lg) {
+  .inner {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .nav,
+  .actions {
+    display: none;
+  }
+
+  .menuBtn {
+    display: grid;
+  }
+
+  .mobileDrawer {
+    display: grid;
+    gap: $space-3;
+    padding: 0 $space-4 $space-5;
+    border-top: 1px solid $color-border;
+    background: $color-surface;
+
+    a {
+      padding: 0.7rem 0;
+      font-weight: 600;
+      color: $color-text-muted;
+      border-bottom: 1px solid $color-border;
+
+      &.active {
+        color: $color-primary;
+      }
+    }
+
+    .mobileActions {
+      display: grid;
+      gap: $space-2;
+      margin-top: $space-2;
+    }
+  }
+}

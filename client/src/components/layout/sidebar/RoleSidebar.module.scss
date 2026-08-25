@@ -1,0 +1,235 @@
+@use '../../../styles/variables' as *;
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr;
+  background: $color-bg;
+
+  &.collapsed {
+    grid-template-columns: $sidebar-collapsed 1fr;
+
+    .brand,
+    .role,
+    .label,
+    .userBox {
+      display: none;
+    }
+
+    .link {
+      justify-content: center;
+    }
+  }
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: $color-surface;
+  border-right: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  padding: $space-5 $space-3;
+  z-index: 30;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  padding: 0 $space-2 $space-5;
+  border-bottom: 1px solid $color-border;
+  margin-bottom: $space-4;
+}
+
+.brand {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $color-text;
+  white-space: nowrap;
+  overflow: hidden;
+
+  span {
+    color: $color-primary;
+  }
+}
+
+.collapseBtn,
+.mobileClose {
+  border: 1px solid $color-border;
+  background: $color-bg;
+  color: $color-text-muted;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-md;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.role {
+  padding: 0 $space-3 $space-4;
+  color: $color-text-subtle;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: 0.7rem 0.8rem;
+  border-radius: $radius-md;
+  color: $color-text-muted;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: $color-primary-soft;
+    color: $color-primary-dark;
+  }
+
+  &.active {
+    background: $color-primary;
+    color: #fff;
+  }
+}
+
+.label {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: $space-4;
+  border-top: 1px solid $color-border;
+  display: grid;
+  gap: $space-2;
+}
+
+.userBox {
+  padding: 0 $space-2;
+  font-size: 0.82rem;
+  color: $color-text-muted;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout {
+  width: 100%;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba($color-surface, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $color-border;
+  padding: $space-4 $space-6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.menuBtn {
+  display: none;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  border-radius: $radius-md;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.topTitle {
+  h1 {
+    font-family: $font-display;
+    font-size: 1.35rem;
+    color: $color-text;
+  }
+
+  p {
+    color: $color-text-muted;
+    font-size: 0.9rem;
+  }
+}
+
+.content {
+  padding: $space-6;
+}
+
+.overlay {
+  display: none;
+}
+
+@media (max-width: $bp-lg) {
+  .shell,
+  .shell.collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(86vw, $sidebar-width);
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    box-shadow: $shadow-lg;
+
+    &.mobileOpen {
+      transform: translateX(0);
+    }
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 25;
+  }
+
+  .mobileClose {
+    display: grid;
+  }
+
+  .collapseBtn {
+    display: none;
+  }
+}
+
+@media (min-width: 993px) {
+  .mobileClose {
+    display: none;
+  }
+}

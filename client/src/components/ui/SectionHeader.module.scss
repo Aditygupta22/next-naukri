@@ -1,0 +1,36 @@
+@use '../../styles/variables' as *;
+
+.wrap {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto $space-8;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: $color-primary;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: $space-2;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  color: $color-text;
+  margin-bottom: $space-3;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: $color-text-muted;
+  font-size: 1.05rem;
+}
+
+.left {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}

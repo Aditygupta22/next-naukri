@@ -1,0 +1,69 @@
+@use '../../styles/variables' as *;
+
+.feed {
+  display: grid;
+  gap: $space-4;
+}
+
+.skeletonCard {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $space-5 $space-6;
+  display: grid;
+  gap: $space-3;
+}
+
+.line {
+  height: 14px;
+  border-radius: $radius-sm;
+  background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 50%, #eef2f7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+
+  &.lg {
+    height: 22px;
+    width: 55%;
+  }
+
+  &.md {
+    width: 35%;
+  }
+
+  &.sm {
+    width: 70%;
+  }
+}
+
+.stateCard {
+  background: $color-surface;
+  border: 1px dashed $color-border;
+  border-radius: $radius-xl;
+  padding: $space-10 $space-6;
+  text-align: center;
+
+  h3 {
+    font-family: $font-display;
+    margin-bottom: $space-2;
+    color: $color-text;
+  }
+
+  p {
+    color: $color-text-muted;
+    margin-bottom: $space-5;
+  }
+}
+
+.errorCard {
+  border-color: rgba($color-danger, 0.35);
+  background: #fff7f7;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

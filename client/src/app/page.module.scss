@@ -1,0 +1,92 @@
+@use '../styles/variables' as *;
+
+.hero {
+  min-height: calc(100vh - #{$navbar-height});
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: $space-12 0;
+  animation: rise 0.7s ease both;
+}
+
+.brand {
+  font-family: $font-display;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: $space-3;
+  color: $color-text;
+}
+
+.heroInner h1 {
+  font-family: $font-display;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 600;
+  max-width: 16ch;
+  line-height: 1.2;
+  margin-bottom: $space-4;
+  color: $color-text;
+}
+
+.sub {
+  max-width: 42ch;
+  color: $color-text-muted;
+  font-size: 1.05rem;
+  margin-bottom: $space-6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.visual {
+  background:
+    linear-gradient(160deg, rgba($color-primary, 0.92), rgba($color-text, 0.88)),
+    url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80')
+      center/cover;
+  animation: fadeIn 1s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: $bp-lg) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    min-height: 38vh;
+    order: -1;
+  }
+
+  .heroInner {
+    padding: $space-8 0 $space-10;
+  }
+}

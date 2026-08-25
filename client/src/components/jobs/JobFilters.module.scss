@@ -1,0 +1,96 @@
+@use '../../styles/variables' as *;
+
+.sidebar {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $space-5;
+  box-shadow: $shadow-sm;
+  position: sticky;
+  top: calc(#{$navbar-height} + #{$space-4});
+  max-height: calc(100vh - #{$navbar-height} - #{$space-8});
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-4;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 1.05rem;
+    color: $color-text;
+  }
+}
+
+.clear {
+  border: none;
+  background: transparent;
+  color: $color-primary;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.section {
+  padding: $space-4 0;
+  border-top: 1px solid $color-border;
+
+  h3 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: $color-text-subtle;
+    margin-bottom: $space-3;
+    font-weight: 800;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-2;
+  color: $color-text-muted;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  input {
+    accent-color: $color-primary;
+  }
+}
+
+.select,
+.input {
+  width: 100%;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 0.65rem 0.75rem;
+  background: $color-bg;
+  color: $color-text;
+}
+
+.mobileToggle {
+  display: none;
+  width: 100%;
+  margin-bottom: $space-3;
+}
+
+@media (max-width: $bp-lg) {
+  .mobileToggle {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+    display: none;
+
+    &.open {
+      display: block;
+      margin-bottom: $space-4;
+    }
+  }
+}

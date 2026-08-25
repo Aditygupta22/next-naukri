@@ -1,0 +1,96 @@
+@use '../../styles/variables' as *;
+
+.card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $space-5;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+    border-color: rgba($color-primary, 0.28);
+  }
+}
+
+.top {
+  display: flex;
+  gap: $space-3;
+  align-items: flex-start;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 1.05rem;
+  color: $color-text;
+  margin-bottom: 0.15rem;
+}
+
+.company {
+  color: $color-text-muted;
+  font-size: 0.9rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.chip {
+  background: $color-bg;
+  border: 1px solid $color-border;
+  color: $color-text-muted;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.6rem;
+  border-radius: $radius-pill;
+}
+
+.badge {
+  background: $color-primary-soft;
+  color: $color-primary-dark;
+  border: none;
+}
+
+.ppo {
+  background: rgba($color-success, 0.12);
+  color: $color-success;
+  border: none;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-3;
+  padding-top: $space-3;
+  border-top: 1px solid $color-border;
+}
+
+.pay {
+  font-weight: 800;
+  color: $color-secondary;
+  font-size: 0.9rem;
+}
+
+.apply {
+  background: $color-primary;
+  color: #fff;
+  border: none;
+  border-radius: $radius-md;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}

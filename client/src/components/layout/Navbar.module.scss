@@ -1,0 +1,63 @@
+@use '../../styles/variables' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  background: rgba($color-surface, 0.9);
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  max-width: $content-max;
+  margin: 0 auto;
+  padding: $space-4 $space-5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.brand {
+  font-family: $font-display;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: $color-text;
+
+  span {
+    color: $color-primary;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  flex-wrap: wrap;
+
+  a {
+    color: $color-text;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+}
+
+.cta {
+  background: $color-primary;
+  color: #fff !important;
+  padding: 0.55rem 0.95rem;
+  border-radius: $radius-pill;
+}
+
+.ghostBtn {
+  border: 1px solid $color-border;
+  background: transparent;
+  color: $color-text;
+  padding: 0.5rem 0.9rem;
+  border-radius: $radius-pill;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,119 @@
+@use '../../styles/variables' as *;
+
+.hero {
+  padding: $space-12 0 $space-8;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba($color-primary, 0.12), transparent 45%),
+    $color-bg;
+
+  h1 {
+    font-family: $font-display;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: $color-secondary;
+    margin-bottom: $space-3;
+  }
+
+  p {
+    color: $color-text-muted;
+    max-width: 48ch;
+    margin: 0 auto;
+  }
+}
+
+.main {
+  padding: 0 0 $space-12;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: $space-5;
+}
+
+.infoCard,
+.formCard {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $space-6;
+  box-shadow: $shadow-sm;
+}
+
+.infoCard h2,
+.formCard h2 {
+  font-family: $font-display;
+  margin-bottom: $space-5;
+}
+
+.row {
+  display: flex;
+  gap: $space-3;
+  margin-bottom: $space-4;
+  color: $color-text-muted;
+
+  strong {
+    display: block;
+    color: $color-text;
+    margin-bottom: 0.15rem;
+  }
+
+  a {
+    color: $color-primary;
+    font-weight: 700;
+  }
+}
+
+.iconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  color: $color-primary;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.socials {
+  display: flex;
+  gap: $space-2;
+  margin-top: $space-5;
+
+  a {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    display: grid;
+    place-items: center;
+    color: $color-text-muted;
+
+    &:hover {
+      color: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+}
+
+.map {
+  margin-top: $space-6;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  border: 1px solid $color-border;
+  min-height: 280px;
+  background:
+    linear-gradient(rgba(37, 99, 235, 0.08), rgba(30, 41, 59, 0.08)),
+    url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1400&q=80')
+      center/cover;
+  display: grid;
+  place-items: center;
+  color: $color-secondary;
+  font-weight: 800;
+}
+
+@media (max-width: $bp-lg) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

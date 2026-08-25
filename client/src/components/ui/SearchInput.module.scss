@@ -1,0 +1,38 @@
+@use '../../styles/variables' as *;
+
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 0 $space-3;
+  height: 44px;
+  min-width: 220px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px $color-primary-soft;
+  }
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: $color-text;
+    height: 100%;
+
+    &::placeholder {
+      color: $color-text-subtle;
+    }
+  }
+}
+
+.icon {
+  color: $color-text-subtle;
+  flex-shrink: 0;
+}

@@ -1,0 +1,204 @@
+@use '../../styles/variables' as *;
+
+.section {
+  padding: $space-16 0;
+}
+
+.hero {
+  padding: $space-12 0 $space-16;
+  background:
+    radial-gradient(circle at top left, rgba($color-primary, 0.12), transparent 40%),
+    radial-gradient(circle at top right, rgba($color-accent, 0.1), transparent 35%),
+    $color-bg;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: $space-8;
+  align-items: center;
+}
+
+.heroCopy h1 {
+  font-family: $font-display;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: $color-secondary;
+  margin-bottom: $space-4;
+  max-width: 14ch;
+}
+
+.heroCopy p {
+  color: $color-text-muted;
+  font-size: 1.08rem;
+  max-width: 48ch;
+  margin-bottom: $space-6;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.heroVisual {
+  position: relative;
+  min-height: 420px;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba($color-secondary, 0.78), rgba($color-primary, 0.72)),
+    url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80')
+      center/cover;
+  box-shadow: $shadow-lg;
+}
+
+.floatCard {
+  position: absolute;
+  background: $color-surface;
+  border-radius: $radius-lg;
+  padding: $space-3 $space-4;
+  box-shadow: $shadow-md;
+  border: 1px solid $color-border;
+  min-width: 150px;
+
+  strong {
+    display: block;
+    font-family: $font-display;
+    font-size: 1.2rem;
+    color: $color-secondary;
+  }
+
+  span {
+    color: $color-text-muted;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+}
+
+.float1 {
+  top: 18%;
+  left: 8%;
+}
+
+.float2 {
+  top: 48%;
+  right: 6%;
+}
+
+.float3 {
+  bottom: 12%;
+  left: 18%;
+}
+
+.logoTrackWrap {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.logoTrack {
+  display: flex;
+  gap: $space-8;
+  width: max-content;
+  animation: scroll 28s linear infinite;
+}
+
+.logoItem {
+  min-width: 140px;
+  height: 72px;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  display: grid;
+  place-items: center;
+  color: $color-text-muted;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: $shadow-sm;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-4;
+}
+
+.viewAll {
+  display: flex;
+  justify-content: center;
+  margin-top: $space-8;
+}
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-4;
+}
+
+.testimonial {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $space-6;
+  box-shadow: $shadow-sm;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+
+  p {
+    color: $color-text-muted;
+    margin: $space-4 0;
+    min-height: 90px;
+  }
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+
+  strong {
+    display: block;
+    color: $color-text;
+  }
+
+  span {
+    color: $color-text-subtle;
+    font-size: 0.85rem;
+  }
+}
+
+.emptyHint {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: $space-10;
+  border: 1px dashed $color-border;
+  border-radius: $radius-xl;
+  color: $color-text-muted;
+  background: $color-surface;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: $bp-lg) {
+  .heroGrid,
+  .cardsGrid,
+  .testimonials {
+    grid-template-columns: 1fr;
+  }
+
+  .heroVisual {
+    min-height: 320px;
+  }
+}

@@ -1,0 +1,54 @@
+@use '../../styles/variables' as *;
+
+.page {
+  padding: $space-8 0 $space-12;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: $space-5;
+  align-items: start;
+}
+
+.resultsMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-4;
+  flex-wrap: wrap;
+}
+
+.count {
+  color: $color-text-muted;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: $color-text-muted;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  select {
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    padding: 0.5rem 0.7rem;
+    background: $color-surface;
+  }
+}
+
+.feed {
+  display: grid;
+  gap: $space-4;
+}
+
+@media (max-width: $bp-lg) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
