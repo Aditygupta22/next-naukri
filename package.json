@@ -1,0 +1,12 @@
+{
+  "name": "nextnaukri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NextNaukri job portal monorepo",
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:client": "npm run dev --prefix client",
+    "seed:admin": "npm run seed:admin --prefix backend",
+    "seed:master-data": "npm run seed:master-data --prefix backend"
+  }
+}
